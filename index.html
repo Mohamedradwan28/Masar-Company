@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسار | وكالة التسويق الإلكتروني وتصميم المواقع</title>
+<meta name="description" content="مسار - وكالة تسويق إلكتروني متخصصة في إعلانات جوجل، SEO، فيسبوك، إنستجرام، تصميم المواقع، وتطوير التطبيقات">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  /* لوحة ألوان فاخرة جديدة */
+  --primary: #0a0e27;
+  --primary-2: #131836;
+  --accent-1: #00d4ff;
+  --accent-2: #ff6b35;
+  --accent-3: #ffd700;
+  --accent-4: #a855f7;
+  --gradient-main: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #ff6b35 100%);
+  --gradient-2: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  --gradient-3: linear-gradient(135deg, #ff6b35 0%, #ffd700 100%);
+  --gradient-4: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  --gradient-dark: linear-gradient(135deg, #0a0e27 0%, #1a1f4e 100%);
+  --text-dark: #0a0e27;
+  --text-light: #ffffff;
+  --text-muted: #8892b0;
+  --bg-light: #f8fafc;
+  --bg-soft: #eef2ff;
+  --border: rgba(0, 212, 255, 0.15);
+  --shadow-sm: 0 4px 20px rgba(0, 212, 255, 0.1);
+  --shadow-md: 0 10px 40px rgba(0, 212, 255, 0.15);
+  --shadow-lg: 0 25px 60px rgba(168, 85, 247, 0.25);
+  --shadow-glow: 0 0 40px rgba(0, 212, 255, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Custom Cursor */
+.cursor-dot, .cursor-outline {
+  position: fixed;
+  top: 0; left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: difference;
+}
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--accent-1);
+}
+.cursor-outline {
+  width: 40px; height: 40px;
+  border: 2px solid var(--accent-1);
+  transition: transform 0.3s ease, width 0.3s, height 0.3s;
+}
+@media (max-width: 968px) {
+  .cursor-dot, .cursor-outline { display: none; }
+}
+
+/* Preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--primary);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+.loader-logo {
+  font-size: 48px;
+  font-weight: 900;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.loader-bar {
+  width: 200px;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.loader-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-main);
+  animation: loading 1.5s ease-in-out infinite;
+}
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(10, 14, 39, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 1000;
+  padding: 18px 0;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+}
+.navbar.scrolled {
+  padding: 12px 0;
+  background: rgba(10, 14, 39, 0.95);
+  box-shadow: 0 4px 30px rgba(0, 212, 255, 0.1);
+}
+.nav-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  font-weight: 900;
+  color: white;
+  text-decoration: none;
+  position: relative;
+}
+.logo-icon {
+  width: 42px; height: 42px;
+  background: var(--gradient-main);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  box-shadow: var(--shadow-glow);
+  animation: glow 3s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.6); }
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  right: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-main);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--accent-1); }
+.nav-links a:hover::after { width: 100%; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary {
+  background: var(--gradient-main);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-3);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary span, .btn-primary i { position: relative; z-index: 2; }
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.btn-outline:hover {
+  background: white;
+  color: var(--primary);
+  border-color: white;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100vh;
+  padding: 140px 0 80px;
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-dark);
+  color: white;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,212,255,0.3) 0%, transparent 70%);
+  top: -200px; right: -100px;
+  border-radius: 50%;
+  animation: float 12s ease-in-out infinite;
+  filter: blur(40px);
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(168,85,247,0.3) 0%, transparent 70%);
+  bottom: -150px; left: -100px;
+  border-radius: 50%;
+  animation: float 15s ease-in-out infinite reverse;
+  filter: blur(40px);
+}
+@keyframes float {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(50px, -50px) scale(1.1); }
+}
+
+/* Animated grid */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0,212,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+}
+
+/* Particles */
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--accent-1);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-1);
+  animation: particleFloat 15s linear infinite;
+}
+@keyframes particleFloat {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-1);
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+}
+.hero-badge i { color: var(--accent-3); animation: rotate 4s linear infinite; }
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  color: white;
+}
+.hero h1 .highlight {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  display: inline-block;
+}
+.hero h1 .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 100%; height: 4px;
+  background: var(--gradient-main);
+  border-radius: 4px;
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: underline 2s ease-out 0.5s forwards;
+}
+@keyframes underline {
+  to { transform: scaleX(1); }
+}
+
+.hero p {
+  font-size: 18px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 36px;
+  max-width: 540px;
+}
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.stat-item .num {
+  font-size: 36px;
+  font-weight: 900;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-item .label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 500;
+}
+
+/* Hero Visual - 3D Cards */
+.hero-visual {
+  position: relative;
+  height: 550px;
+  perspective: 1000px;
+}
+.visual-card {
+  position: absolute;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  transition: transform 0.5s;
+}
+.visual-card-1 {
+  top: 0; right: 0;
+  width: 220px;
+  animation: floatCard 6s ease-in-out infinite;
+  transform: rotate(-5deg);
+}
+.visual-card-2 {
+  top: 160px; left: 0;
+  width: 240px;
+  animation: floatCard 6s ease-in-out infinite 1.5s;
+  transform: rotate(5deg);
+}
+.visual-card-3 {
+  bottom: 0; right: 60px;
+  width: 260px;
+  animation: floatCard 6s ease-in-out infinite 3s;
+  transform: rotate(-3deg);
+}
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, -5deg)); }
+  50% { transform: translateY(-20px) rotate(var(--rot, -5deg)); }
+}
+.visual-card-1 { --rot: -5deg; }
+.visual-card-2 { --rot: 5deg; }
+.visual-card-3 { --rot: -3deg; }
+
+.card-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  margin-bottom: 14px;
+}
+.icon-google { background: linear-gradient(135deg, #4285F4, #34A853); }
+.icon-fb { background: linear-gradient(135deg, #1877F2, #0866FF); }
+.icon-ig { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); }
+.icon-web { background: var(--gradient-2); }
+.card-title {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: white;
+}
+.card-value {
+  font-size: 26px;
+  font-weight: 900;
+  background: var(--gradient-3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.card-chart {
+  height: 40px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent-1) 100%);
+  border-radius: 4px;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.card-chart::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent 8px, rgba(255,255,255,0.3) 8px, rgba(255,255,255,0.3) 10px);
+}
+
+/* ===== Sections ===== */
+section { padding: 100px 0; position: relative; }
+.section-head {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+.section-tag {
+  display: inline-block;
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--accent-1);
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+.section-head h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+.section-head h2 .highlight {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-head p {
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+/* ===== Services ===== */
+.services {
+  background: white;
+  position: relative;
+}
+.services::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--gradient-main);
+  opacity: 0.3;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+.service-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 36px 28px;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 100%; height: 4px;
+  background: var(--gradient-main);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  top: -50%; right: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(0,212,255,0.05) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.service-card:hover {
+  transform: translateY(-12px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover::after { opacity: 1; }
+.service-icon {
+  width: 70px; height: 70px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: white;
+  margin-bottom: 20px;
+  position: relative;
+  transition: transform 0.5s;
+}
+.service-card:hover .service-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+.service-card h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+.service-card p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  font-size: 15px;
+  position: relative;
+  z-index: 2;
+}
+.service-features {
+  list-style: none;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+.service-features li {
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.service-features i {
+  color: var(--accent-1);
+  font-size: 13px;
+}
+.service-link {
+  color: var(--accent-1);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  transition: gap 0.3s;
+  position: relative;
+  z-index: 2;
+}
+.service-link:hover { gap: 12px; }
+
+/* ===== Why Us ===== */
+.why-us {
+  background: var(--gradient-dark);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.why-us::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+  top: -200px; left: -200px;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+.why-us::after {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%);
+  bottom: -200px; right: -200px;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+.why-us .section-head h2 { color: white; }
+.why-us .section-head p { color: rgba(255,255,255,0.7); }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  position: relative;
+  z-index: 2;
+}
+.why-card {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 32px 24px;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.why-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-main);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: -1;
+}
+.why-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent-1);
+  box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+}
+.why-card:hover::before { opacity: 0.05; }
+.why-icon {
+  width: 60px; height: 60px;
+  border-radius: 16px;
+  background: var(--gradient-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: white;
+  margin-bottom: 18px;
+  transition: transform 0.4s;
+}
+.why-card:hover .why-icon {
+  transform: rotate(-10deg) scale(1.1);
+}
+.why-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.why-card p {
+  color: rgba(255,255,255,0.7);
+  font-size: 15px;
+}
+
+/* ===== Process ===== */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+  position: relative;
+}
+.process-card {
+  text-align: center;
+  padding: 32px 20px;
+  background: white;
+  border-radius: 20px;
+  position: relative;
+  transition: all 0.4s;
+  border: 1px solid #e2e8f0;
+}
+.process-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+.process-num {
+  width: 64px; height: 64px;
+  background: var(--gradient-main);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 900;
+  margin: 0 auto 20px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.4s;
+}
+.process-card:hover .process-num {
+  transform: scale(1.15) rotate(360deg);
+}
+.process-card h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.process-card p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ===== Blog ===== */
+.blog {
+  background: var(--bg-soft);
+  position: relative;
+}
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+.blog-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all 0.4s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  cursor: pointer;
+}
+.blog-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+.blog-image {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+.blog-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-main);
+  opacity: 0.85;
+}
+.blog-image i {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 80px;
+  color: white;
+  opacity: 0.3;
+  z-index: 2;
+}
+.blog-image .blog-tag {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: white;
+  color: var(--primary);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 3;
+}
+.blog-content {
+  padding: 28px;
+}
+.blog-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.blog-meta span { display: flex; align-items: center; gap: 6px; }
+.blog-meta i { color: var(--accent-1); }
+.blog-content h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  transition: color 0.3s;
+}
+.blog-card:hover .blog-content h3 { color: var(--accent-1); }
+.blog-content p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+.blog-link {
+  color: var(--accent-1);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  transition: gap 0.3s;
+}
+.blog-link:hover { gap: 12px; }
+
+/* ===== Pricing ===== */
+.pricing {
+  background: white;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.price-card {
+  background: white;
+  border-radius: 24px;
+  padding: 40px 32px;
+  position: relative;
+  transition: all 0.4s;
+  border: 2px solid #e2e8f0;
+}
+.price-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+.price-card.featured {
+  background: var(--gradient-dark);
+  color: white;
+  transform: scale(1.05);
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+}
+.price-card.featured:hover { transform: scale(1.05) translateY(-10px); }
+.price-badge {
+  position: absolute;
+  top: -14px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--gradient-3);
+  color: white;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+}
+.price-card h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.price-card .price {
+  font-size: 44px;
+  font-weight: 900;
+  margin: 16px 0;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.price-card.featured .price {
+  background: var(--gradient-3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.price-card .price span {
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0.7;
+  -webkit-text-fill-color: inherit;
+}
+.price-card .desc {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 24px;
+}
+.price-features {
+  list-style: none;
+  margin-bottom: 28px;
+}
+.price-features li {
+  padding: 8px 0;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.price-features i {
+  color: var(--accent-1);
+  font-size: 14px;
+}
+.price-card.featured .price-features i { color: var(--accent-3); }
+.price-card .btn {
+  width: 100%;
+  justify-content: center;
+}
+.price-card.featured .btn {
+  background: var(--gradient-3);
+  color: white;
+}
+
+/* ===== Testimonials ===== */
+.testimonials {
+  background: var(--bg-soft);
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+.testimonial {
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: all 0.4s;
+  position: relative;
+}
+.testimonial::before {
+  content: '"';
+  position: absolute;
+  top: 20px; left: 20px;
+  font-size: 80px;
+  font-family: Georgia, serif;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0.2;
+  line-height: 1;
+}
+.testimonial:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+.stars {
+  color: var(--accent-3);
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+.testimonial p {
+  color: var(--text-dark);
+  margin-bottom: 24px;
+  font-size: 15px;
+  line-height: 1.8;
+  position: relative;
+  z-index: 2;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.author-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--gradient-main);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+.author-info h4 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.author-info span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ===== CTA ===== */
+.cta {
+  background: var(--gradient-dark);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta::before, .cta::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,212,255,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+}
+.cta::before { top: -150px; right: -150px; }
+.cta::after { bottom: -150px; left: -150px; background: radial-gradient(circle, rgba(168,85,247,0.2) 0%, transparent 70%); }
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.cta h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+.cta h2 .highlight {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.cta p {
+  font-size: 18px;
+  margin-bottom: 32px;
+  opacity: 0.9;
+}
+.cta .btn {
+  background: var(--gradient-3);
+  color: white;
+  font-size: 17px;
+  padding: 16px 36px;
+}
+.cta .btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+}
+
+/* ===== Contact ===== */
+.contact {
+  background: white;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 50px;
+  align-items: start;
+}
+.contact-info h3 {
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+.contact-info > p {
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e2e8f0;
+  transition: transform 0.3s;
+}
+.contact-item:hover { transform: translateX(-8px); }
+.contact-item:last-child { border-bottom: none; }
+.contact-icon {
+  width: 54px; height: 54px;
+  border-radius: 14px;
+  background: var(--gradient-main);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.contact-item:hover .contact-icon { transform: rotate(-10deg) scale(1.1); }
+.contact-item h4 {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.contact-item p {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+.social-links a {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.social-links a:hover {
+  background: var(--gradient-main);
+  color: white;
+  transform: translateY(-3px) rotate(-5deg);
+}
+
+.contact-form {
+  background: var(--bg-soft);
+  padding: 36px;
+  border-radius: 24px;
+  border: 1px solid #e2e8f0;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+  transition: all 0.3s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.1);
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.contact-form .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 16px;
+  font-size: 16px;
+}
+
+/* ===== Floating Buttons ===== */
+.floating-buttons {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 999;
+}
+.float-btn {
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  text-decoration: none;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  position: relative;
+  transition: all 0.3s;
+  animation: floatBtn 3s ease-in-out infinite;
+}
+.float-btn:hover {
+  transform: scale(1.15) rotate(-10deg);
+}
+.float-btn.whatsapp {
+  background: #25D366;
+  animation-delay: 0s;
+}
+.float-btn.phone {
+  background: var(--gradient-2);
+  animation-delay: 0.5s;
+}
+.float-btn.call {
+  background: var(--gradient-3);
+  animation-delay: 1s;
+}
+@keyframes floatBtn {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.4;
+  animation: ripple 2s ease-out infinite;
+  z-index: -1;
+}
+@keyframes ripple {
+  0% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.float-tooltip {
+  position: absolute;
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--primary);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+.float-btn:hover .float-tooltip {
+  opacity: 1;
+  right: 75px;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--primary);
+  color: rgba(255,255,255,0.7);
+  padding: 70px 0 30px;
+  position: relative;
+  overflow: hidden;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--gradient-main);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+.footer-about .logo {
+  margin-bottom: 20px;
+}
+.footer-about p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.footer-col h4 {
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 10px;
+}
+.footer-col h4::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 40px; height: 3px;
+  background: var(--gradient-main);
+  border-radius: 3px;
+}
+.footer-col ul {
+  list-style: none;
+}
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+.footer-col ul a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s;
+  display: inline-block;
+}
+.footer-col ul a:hover { 
+  color: var(--accent-1); 
+  transform: translateX(-5px);
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+}
+.footer-bottom a {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 968px) {
+  .nav-links, .nav-cta { display: none; }
+  .menu-toggle { display: block; }
+  .nav-links.active {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: var(--primary);
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border-top: 1px solid rgba(0,212,255,0.1);
+  }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { height: 400px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .price-card.featured { transform: scale(1); }
+  .price-card.featured:hover { transform: translateY(-10px); }
+  .floating-buttons { bottom: 20px; left: 20px; }
+  .float-btn { width: 52px; height: 52px; font-size: 20px; }
+}
+@media (max-width: 576px) {
+  section { padding: 70px 0; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+  .hero-buttons { flex-direction: column; align-items: stretch; }
+  .hero-buttons .btn { justify-content: center; }
+}
+
+/* Animations */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.fade-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.fade-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.fade-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.scale-up {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.scale-up.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Scroll to top */
+.scroll-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px; height: 50px;
+  background: var(--gradient-main);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  border: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  z-index: 998;
+  box-shadow: var(--shadow-md);
+}
+.scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+.scroll-top:hover {
+  transform: translateY(-5px);
+}
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="loader-logo">مسار</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-outline" id="cursorOutline"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-wrap">
+    <a href="#" class="logo">
+      <span class="logo-icon"><i class="fas fa-route"></i></span>
+      مسار
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#why">لماذا مسار</a></li>
+      <li><a href="#blog">المدونة</a></li>
+      <li><a href="#pricing">الباقات</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary nav-cta"><span>ابدأ الآن</span> <i class="fas fa-arrow-left"></i></a>
+    <button class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="grid-bg"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-bolt"></i>
+          وكالة التسويق الإلكتروني #1 في المنطقة
+        </div>
+        <h1>
+          نحوّل <span class="highlight">أفكارك</span> إلى<br>
+          <span class="highlight">واقع رقمي</span> مربح
+        </h1>
+        <p>
+          في مسار، نصمم استراتيجيات تسويق رقمي متكاملة وتصمم مواقع احترافية تجمع بين إعلانات جوجل، السيو، فيسبوك، إنستجرام، وتطوير التطبيقات. نساعدك على تحقيق أهدافك بأعلى عائد استثمار.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary"><span>احجز استشارة مجانية</span> <i class="fas fa-arrow-left"></i></a>
+          <a href="#services" class="btn btn-outline">اكتشف خدماتنا</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="num" data-count="500">0</div>
+            <div class="label">عميل سعيد</div>
+          </div>
+          <div class="stat-item">
+            <div class="num" data-count="1200">0</div>
+            <div class="label">حملة ناجحة</div>
+          </div>
+          <div class="stat-item">
+            <div class="num" data-count="98" data-suffix="%">0</div>
+            <div class="label">نسبة الرضا</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card visual-card-1">
+          <div class="card-icon icon-google"><i class="fab fa-google"></i></div>
+          <div class="card-title">Google Ads</div>
+          <div class="card-value">+340%</div>
+          <div class="card-chart"></div>
+        </div>
+        <div class="visual-card visual-card-2">
+          <div class="card-icon icon-web"><i class="fas fa-code"></i></div>
+          <div class="card-title">Web Design</div>
+          <div class="card-value">+520%</div>
+          <div class="card-chart"></div>
+        </div>
+        <div class="visual-card visual-card-3">
+          <div class="card-icon icon-ig"><i class="fab fa-instagram"></i></div>
+          <div class="card-title">Social Growth</div>
+          <div class="card-value">+680%</div>
+          <div class="card-chart"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-tag">خدماتنا</span>
+      <h2>حلول تسويقية <span class="highlight">متكاملة</span> لنمو أعمالك</h2>
+      <p>نقدم باقة شاملة من خدمات التسويق الرقمي وتصميم المواقع المصممة خصيصاً لتلبية احتياجات عملك</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon icon-google"><i class="fab fa-google"></i></div>
+        <h3>إعلانات جوجل - Google Ads</h3>
+        <p>حملات إعلانية احترافية على شبكة بحث جوجل وشبكة العرض لجذب العملاء المهتمين بمنتجاتك.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> حملات البحث (Search Ads)</li>
+          <li><i class="fas fa-check-circle"></i> إعلانات العرض (Display Ads)</li>
+          <li><i class="fas fa-check-circle"></i> إعلانات YouTube</li>
+          <li><i class="fas fa-check-circle"></i> إعلانات Shopping</li>
+        </ul>
+        <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon" style="background: linear-gradient(135deg, #10b981, #059669);"><i class="fas fa-chart-line"></i></div>
+        <h3>تحسين محركات البحث - SEO</h3>
+        <p>نضع موقعك في الصفحة الأولى لجوجل من خلال استراتيجيات SEO متقدمة ومدروسة.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> SEO داخلي (On-Page)</li>
+          <li><i class="fas fa-check-circle"></i> SEO خارجي (Off-Page)</li>
+          <li><i class="fas fa-check-circle"></i> SEO تقني (Technical)</li>
+          <li><i class="fas fa-check-circle"></i> كتابة محتوى محسّن</li>
+        </ul>
+        <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon icon-fb"><i class="fab fa-facebook-f"></i></div>
+        <h3>إعلانات فيسبوك - Facebook Ads</h3>
+        <p>استهدف جمهورك المثالي على فيسبوك وإنستجرام بإعلانات ذكية تحقق أعلى عائد استثمار.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> استهداف دقيق للجمهور</li>
+          <li><i class="fas fa-check-circle"></i> تصميم إعلانات جذابة</li>
+          <li><i class="fas fa-check-circle"></i> حملات التحويل والمبيعات</li>
+          <li><i class="fas fa-check-circle"></i> تحليلات وتقارير دورية</li>
+        </ul>
+        <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon icon-ig"><i class="fab fa-instagram"></i></div>
+        <h3>إدارة حسابات إنستجرام</h3>
+        <p>نبني هوية بصرية قوية لحسابك وندير محتواك باحترافية لزيادة التفاعل والمتابعين.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> تصميم محتوى بصري</li>
+          <li><i class="fas fa-check-circle"></i> Reels و Stories</li>
+          <li><i class="fas fa-check-circle"></i> زيادة التفاعل</li>
+          <li><i class="fas fa-check-circle"></i> استراتيجيات نمو</li>
+        </ul>
+        <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon icon-web"><i class="fas fa-laptop-code"></i></div>
+        <h3>تصميم وتطوير المواقع</h3>
+        <p>نصمم مواقع احترافية عصرية متجاوبة مع جميع الأجهزة، سريعة، ومحسّنة لمحركات البحث.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> مواقع الشركات والمتاجر</li>
+          <li><i class="fas fa-check-circle"></i> WordPress و Shopify</li>
+          <li><i class="fas fa-check-circle"></i> تصميم UI/UX احترافي</li>
+          <li><i class="fas fa-check-circle"></i> صيانة ودعم فني</li>
+        </ul>
+        <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);"><i class="fas fa-mobile-alt"></i></div>
+        <h3>تسويق التطبيقات - App Marketing</h3>
+        <p>نساعدك على تسويق تطبيقك وزيادة تحميلاته من خلال استراتيجيات تسويقية متكاملة.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> App Store Optimization</li>
+          <li><i class="fas fa-check-circle"></i> إعلانات تطبيقات الجوال</li>
+          <li><i class="fas fa-check-circle"></i> استراتيجيات UA</li>
+          <li><i class="fas fa-check-circle"></i> تحليل سلوك المستخدمين</li>
+        </ul>
+        <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon" style="background: var(--gradient-4);"><i class="fas fa-palette"></i></div>
+        <h3>تصميم الهوية البصرية</h3>
+        <p>نصمم هوية بصرية متكاملة تعكس قيم علامتك التجارية وتميزك عن المنافسين.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> تصميم الشعارات (Logo)</li>
+          <li><i class="fas fa-check-circle"></i> دليل الهوية البصرية</li>
+          <li><i class="fas fa-check-circle"></i> تصميم المطبوعات</li>
+          <li><i class="fas fa-check-circle"></i> تصاميم السوشيال ميديا</li>
+        </ul>
+        <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);"><i class="fas fa-video"></i></div>
+        <h3>صناعة المحتوى والفيديو</h3>
+        <p>ننتج محتوى إبداعي وفيديوهات احترافية تجذب انتباه جمهورك وتحقق أهدافك التسويقية.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> موشن جرافيك</li>
+          <li><i class="fas fa-check-circle"></i> فيديوهات إعلانية</li>
+          <li><i class="fas fa-check-circle"></i> كتابة محتوى تسويقي</li>
+          <li><i class="fas fa-check-circle"></i> تصوير احترافي</li>
+        </ul>
+        <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);"><i class="fas fa-shield-alt"></i></div>
+        <h3>إدارة السمعة الرقمية</h3>
+        <p>نبني ونحمي سمعتك الرقمية من خلال استراتيجيات متقدمة لإدارة العلامة التجارية.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> مراقبة السمعة</li>
+          <li><i class="fas fa-check-circle"></i> إدارة التقييمات</li>
+          <li><i class="fas fa-check-circle"></i> تحسين الصورة الذهنية</li>
+          <li><i class="fas fa-check-circle"></i> إدارة الأزمات</li>
+        </ul>
+        <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="why-us" id="why">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-tag">لماذا مسار</span>
+      <h2>شريكك الموثوق في <span class="highlight">رحلة النمو</span></h2>
+      <p>نتميز بخبرة واسعة وفريق محترف يضمن لك أفضل النتائج بأعلى معايير الجودة</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon"><i class="fas fa-award"></i></div>
+        <h3>خبرة معتمدة</h3>
+        <p>فريقنا حاصل على شهادات معتمدة من Google و Meta وخبرة تمتد لأكثر من 8 سنوات.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon"><i class="fas fa-bullseye"></i></div>
+        <h3>استهداف دقيق</h3>
+        <p>نستخدم أحدث أدوات التحليل للوصول للجمهور المثالي بأقل تكلفة ممكنة.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon"><i class="fas fa-chart-pie"></i></div>
+        <h3>تقارير شفافة</h3>
+        <p>نقدم لك تقارير دورية مفصلة توضح أداء حملاتك والعائد على الاستثمار.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon"><i class="fas fa-headset"></i></div>
+        <h3>دعم متواصل</h3>
+        <p>فريق دعم فني متاح على مدار الساعة للإجابة على استفساراتك وحل أي مشكلة.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon"><i class="fas fa-rocket"></i></div>
+        <h3>نتائج سريعة</h3>
+        <p>نلتزم بتحقيق نتائج ملموسة خلال فترة زمنية قصيرة مع ضمان استدامة النمو.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon"><i class="fas fa-hand-holding-usd"></i></div>
+        <h3>أسعار تنافسية</h3>
+        <p>نقدم باقات مرنة تناسب جميع الميزانيات مع ضمان أعلى قيمة مقابل كل جنيه.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section>
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-tag">منهجيتنا</span>
+      <h2>كيف <span class="highlight">نعمل</span> معك</h2>
+      <p>نتبع منهجية واضحة ومدروسة تضمن لك أفضل النتائج في كل خطوة</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card fade-up">
+        <div class="process-num">1</div>
+        <h3>الاستشارة والتحليل</h3>
+        <p>نفهم عملك وأهدافك ونحلل السوق والمنافسين لوضع استراتيجية مناسبة.</p>
+      </div>
+      <div class="process-card fade-up">
+        <div class="process-num">2</div>
+        <h3>وضع الخطة</h3>
+        <p>نصمم خطة تسويقية متكاملة تشمل القنوات والأدوات والميزانية والجدول الزمني.</p>
+      </div>
+      <div class="process-card fade-up">
+        <div class="process-num">3</div>
+        <h3>التنفيذ والإطلاق</h3>
+        <p>ننفذ الحملات بدقة عالية مع متابعة مستمرة وتحسينات فورية لضمان أفضل أداء.</p>
+      </div>
+      <div class="process-card fade-up">
+        <div class="process-num">4</div>
+        <h3>القياس والتحسين</h3>
+        <p>نقيس النتائج بدقة ونقدم تقارير دورية مع تحسينات مستمرة لتحقيق أهدافك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog -->
+<section class="blog" id="blog">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-tag">المدونة</span>
+      <h2>مقالات <span class="highlight">ونصائح</span> تسويقية</h2>
+      <p>تابع أحدث المقالات والنصائح في عالم التسويق الرقمي وتطوير الأعمال</p>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card fade-up">
+        <div class="blog-image" style="background: linear-gradient(135deg, #4285F4, #34A853);">
+          <i class="fab fa-google"></i>
+          <span class="blog-tag">Google Ads</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span><i class="far fa-calendar"></i> 15 يوليو 2026</span>
+            <span><i class="far fa-clock"></i> 5 دقائق قراءة</span>
+          </div>
+          <h3>10 أسرار احترافية لنجاح حملات Google Ads في 2026</h3>
+          <p>تعرف على أحدث الاستراتيجيات والنصائح لتحقيق أقصى عائد من حملاتك الإعلانية على جوجل مع تقليل التكلفة وزيادة التحويلات.</p>
+          <a href="#" class="blog-link">اقرأ المقال <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </article>
+
+      <article class="blog-card fade-up">
+        <div class="blog-image" style="background: linear-gradient(135deg, #00d4ff, #a855f7);">
+          <i class="fas fa-chart-line"></i>
+          <span class="blog-tag">SEO</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span><i class="far fa-calendar"></i> 10 يوليو 2026</span>
+            <span><i class="far fa-clock"></i> 7 دقائق قراءة</span>
+          </div>
+          <h3>دليل SEO الشامل: كيف تتصدر نتائج البحث في جوجل</h3>
+          <p>دليل متكامل لتحسين محركات البحث يغطي كل شيء من البحث عن الكلمات المفتاحية إلى بناء الروابط الخلفية وتحسين المحتوى.</p>
+          <a href="#" class="blog-link">اقرأ المقال <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </article>
+
+      <article class="blog-card fade-up">
+        <div class="blog-image" style="background: linear-gradient(135deg, #ff6b35, #ffd700);">
+          <i class="fas fa-laptop-code"></i>
+          <span class="blog-tag">تصميم مواقع</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span><i class="far fa-calendar"></i> 5 يوليو 2026</span>
+            <span><i class="far fa-clock"></i> 6 دقائق قراءة</span>
+          </div>
+          <h3>أحدث اتجاهات تصميم المواقع في 2026 التي يجب أن تعرفها</h3>
+          <p>استكشف أحدث الاتجاهات في تصميم المواقع من الذكاء الاصطناعي إلى التصاميم ثلاثية الأبعاد وتجربة المستخدم المتقدمة.</p>
+          <a href="#" class="blog-link">اقرأ المقال <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </article>
+
+      <article class="blog-card fade-up">
+        <div class="blog-image" style="background: linear-gradient(135deg, #1877F2, #0866FF);">
+          <i class="fab fa-facebook-f"></i>
+          <span class="blog-tag">سوشيال ميديا</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span><i class="far fa-calendar"></i> 1 يوليو 2026</span>
+            <span><i class="far fa-clock"></i> 4 دقائق قراءة</span>
+          </div>
+          <h3>كيف تبني استراتيجية تسويق ناجحة على فيسبوك وإنستجرام</h3>
+          <p>تعلم كيف تبني استراتيجية تسويق قوية على منصات التواصل الاجتماعي تزيد من تفاعل جمهورك وتحولهم إلى عملاء.</p>
+          <a href="#" class="blog-link">اقرأ المقال <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </article>
+
+      <article class="blog-card fade-up">
+        <div class="blog-image" style="background: linear-gradient(135deg, #a855f7, #ec4899);">
+          <i class="fas fa-palette"></i>
+          <span class="blog-tag">الهوية البصرية</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span><i class="far fa-calendar"></i> 28 يونيو 2026</span>
+            <span><i class="far fa-clock"></i> 5 دقائق قراءة</span>
+          </div>
+          <h3>أهمية الهوية البصرية القوية لنجاح علامتك التجارية</h3>
+          <p>اكتشف كيف يمكن للهوية البصرية المتميزة أن ترفع من قيمة علامتك التجارية وتميزك عن المنافسين في السوق.</p>
+          <a href="#" class="blog-link">اقرأ المقال <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </article>
+
+      <article class="blog-card fade-up">
+        <div class="blog-image" style="background: linear-gradient(135deg, #10b981, #059669);">
+          <i class="fas fa-mobile-alt"></i>
+          <span class="blog-tag">تطبيقات</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span><i class="far fa-calendar"></i> 20 يونيو 2026</span>
+            <span><i class="far fa-clock"></i> 6 دقائق قراءة</span>
+          </div>
+          <h3>استراتيجيات تسويق التطبيقات لزيادة التحميلات والمستخدمين</h3>
+          <p>دليل شامل لتسويق تطبيقات الموبايل يشمل ASO، إعلانات الجوال، واستراتيجيات User Acquisition الفعالة.</p>
+          <a href="#" class="blog-link">اقرأ المقال <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-tag">الباقات</span>
+      <h2>باقات <span class="highlight">مرنة</span> تناسب احتياجاتك</h2>
+      <p>اختر الباقة المناسبة لحجم عملك وميزانيتك، مع إمكانية التخصيص الكامل</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade-up">
+        <h3>الباقة الأساسية</h3>
+        <p class="desc">مثالية للأعمال الناشئة</p>
+        <div class="price">100 ريال<span>/شهرياً</span></div>
+        <ul class="price-features">
+          <li><i class="fas fa-check"></i> إدارة حملة واحدة</li>
+          <li><i class="fas fa-check"></i> تحسين SEO أساسي</li>
+          <li><i class="fas fa-check"></i> تقارير شهرية</li>
+          <li><i class="fas fa-check"></i> دعم عبر البريد</li>
+          <li><i class="fas fa-check"></i> 5 تصاميم إعلانية</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">ابدأ الآن</a>
+      </div>
+
+      <div class="price-card featured fade-up">
+        <span class="price-badge">⭐ الأكثر طلباً</span>
+        <h3>الباقة الاحترافية</h3>
+        <p class="desc">للشركات المتوسطة</p>
+        <div class="price">150ريال <span>/شهرياً</span></div>
+        <ul class="price-features">
+          <li><i class="fas fa-check"></i> إدارة 3 حملات</li>
+          <li><i class="fas fa-check"></i> SEO متقدم</li>
+          <li><i class="fas fa-check"></i> تقارير أسبوعية</li>
+          <li><i class="fas fa-check"></i> دعم 24/7</li>
+          <li><i class="fas fa-check"></i> 15 تصميم إعلاني</li>
+          <li><i class="fas fa-check"></i> إدارة سوشيال ميديا</li>
+          <li><i class="fas fa-check"></i> تصميم موقع Landing</li>
+        </ul>
+        <a href="#contact" class="btn"><span>ابدأ الآن</span></a>
+      </div>
+
+      <div class="price-card fade-up">
+        <h3>الباقة المتقدمة</h3>
+        <p class="desc">للشركات الكبيرة</p>
+        <div class="price">300ريال <span>/شهرياً</span></div>
+        <ul class="price-features">
+          <li><i class="fas fa-check"></i> حملات غير محدودة</li>
+          <li><i class="fas fa-check"></i> SEO شامل</li>
+          <li><i class="fas fa-check"></i> تقارير يومية</li>
+          <li><i class="fas fa-check"></i> مدير حساب مخصص</li>
+          <li><i class="fas fa-check"></i> تصاميم غير محدودة</li>
+          <li><i class="fas fa-check"></i> تصميم موقع كامل</li>
+          <li><i class="fas fa-check"></i> تسويق تطبيقات</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">ابدأ الآن</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-tag">آراء العملاء</span>
+      <h2>ماذا يقول <span class="highlight">عملاؤنا</span> عنا</h2>
+      <p>قصص نجاح حقيقية من عملاء وثقوا بنا وحققوا نتائج استثنائية</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial fade-up">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p>فريق مسار غيّر مسار شركتنا بالكامل! زادت مبيعاتنا 300% خلال 6 أشهر فقط بفضل استراتيجياتهم الذكية في إعلانات جوجل وفيسبوك. الموقع الذي صمموه لنا رائع جداً.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">أم</div>
+          <div class="author-info">
+            <h4>أحمد محمد</h4>
+            <span>المدير التنفيذي - شركة تقنية</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial fade-up">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p>أفضل وكالة تسويق تعاملت معها! التقارير شفافة، الفريق متعاون جداً، والنتائج تتحدث عن نفسها. تطبيقنا وصل للمركز الأول في متجر التطبيقات بفضل جهودهم.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">سع</div>
+          <div class="author-info">
+            <h4>سارة العلي</h4>
+            <span>مديرة التسويق - متجر إلكتروني</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial fade-up">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p>تعاملت مع مسار لتحسين SEO وتصميم موقعي، وخلال 4 أشهر ظهر موقعي في الصفحة الأولى لجوجل. الهوية البصرية التي صمموها لي احترافية جداً ومميزة.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">خح</div>
+          <div class="author-info">
+            <h4>خالد حسن</h4>
+            <span>صاحب متجر إلكتروني</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-content fade-up">
+      <h2>جاهز لتنمية <span class="highlight">أعمالك</span>؟</h2>
+      <p>احجز استشارتك المجانية الآن ودع خبراء مسار يرسمون لك طريق النجاح في عالم التسويق الرقمي</p>
+      <a href="#contact" class="btn"><span>احجز استشارة مجانية</span> <i class="fas fa-arrow-left"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-tag">تواصل معنا</span>
+      <h2>دعنا نبدأ <span class="highlight">رحلتك</span> نحو النجاح</h2>
+      <p>تواصل معنا اليوم واحصل على استشارة مجانية من خبرائنا</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info fade-up">
+        <h3>معلومات التواصل</h3>
+        <p>نحن هنا لمساعدتك. تواصل معنا عبر أي من الطرق التالية وسنرد عليك في أسرع وقت.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>اتصل بنا</h4>
+            <p>01041887276 - 01041887280</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h4>البريد الإلكتروني</h4>
+            <p>info@masar-agency.com</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>العنوان</h4>
+            <p>القاهرة، مصر - مدينة نصر</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <h4>واتساب</h4>
+            <p>01041887276</p>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <form class="contact-form fade-up" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" placeholder="أدخل اسمك" required>
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" placeholder="01xxxxxxxxx" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>الخدمة المطلوبة</label>
+          <select required>
+            <option value="">اختر الخدمة</option>
+            <option>إعلانات جوجل - Google Ads</option>
+            <option>تحسين محركات البحث - SEO</option>
+            <option>إعلانات فيسبوك - Facebook Ads</option>
+            <option>إدارة حسابات إنستجرام</option>
+            <option>تصميم وتطوير المواقع</option>
+            <option>تسويق التطبيقات</option>
+            <option>تصميم الهوية البصرية</option>
+            <option>صناعة المحتوى والفيديو</option>
+            <option>إدارة السمعة الرقمية</option>
+            <option>باقة متكاملة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>رسالتك</label>
+          <textarea placeholder="أخبرنا عن مشروعك وأهدافك..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <span><i class="fas fa-paper-plane"></i> إرسال الرسالة</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#" class="logo">
+          <span class="logo-icon"><i class="fas fa-route"></i></span>
+          مسار
+        </a>
+        <p>وكالة تسويق إلكتروني متخصصة في تقديم حلول رقمية متكاملة وتصميم المواقع الاحترافية التي تساعد الشركات على النمو وتحقيق أهدافها التسويقية.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>خدماتنا</h4>
+        <ul>
+          <li><a href="#">إعلانات جوجل</a></li>
+          <li><a href="#">تحسين SEO</a></li>
+          <li><a href="#">إعلانات فيسبوك</a></li>
+          <li><a href="#">تصميم المواقع</a></li>
+          <li><a href="#">الهوية البصرية</a></li>
+          <li><a href="#">صناعة المحتوى</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="#blog">المدونة</a></li>
+          <li><a href="#pricing">الباقات</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><i class="fas fa-phone" style="margin-left:8px;color:var(--accent-1)"></i> 01041887276</li>
+          <li><i class="fas fa-phone" style="margin-left:8px;color:var(--accent-1)"></i> 01041887280</li>
+          <li><i class="fas fa-envelope" style="margin-left:8px;color:var(--accent-1)"></i> info@masar.com</li>
+          <li><i class="fas fa-map-marker-alt" style="margin-left:8px;color:var(--accent-1)"></i> القاهرة، مصر</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <a href="#">مسار</a> - جميع الحقوق محفوظة | صُنع بـ ❤️ في مصر</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="floating-buttons">
+  <a href="https://wa.me/201041887276" target="_blank" class="float-btn whatsapp" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="float-tooltip">تواصل واتساب</span>
+  </a>
+ <a href="https://wa.me/201041887280" target="_blank" class="float-btn whatsapp" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="float-tooltip">تواصل واتساب</span>
+  </a>
+  <a href="tel:01041887276" class="float-btn phone" aria-label="اتصل">
+    <i class="fas fa-phone"></i>
+    <span class="float-tooltip">اتصل: 01041887276</span>
+  </a>
+  <a href="tel:01041887280" class="float-btn call" aria-label="اتصل 2">
+    <i class="fas fa-phone-alt"></i>
+    <span class="float-tooltip">اتصل: 01041887280</span>
+  </a>
+</div>
+
+<!-- Scroll to Top -->
+<button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+// Preloader
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hidden');
+  }, 800);
+});
+
+// Custom Cursor
+const cursorDot = document.getElementById('cursorDot');
+const cursorOutline = document.getElementById('cursorOutline');
+let mouseX = 0, mouseY = 0;
+let outlineX = 0, outlineY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top = mouseY + 'px';
+});
+
+function animateCursor() {
+  outlineX += (mouseX - outlineX) * 0.15;
+  outlineY += (mouseY - outlineY) * 0.15;
+  cursorOutline.style.left = outlineX + 'px';
+  cursorOutline.style.top = outlineY + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Cursor hover effects
+document.querySelectorAll('a, button, .service-card, .blog-card, .price-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursorOutline.style.width = '60px';
+    cursorOutline.style.height = '60px';
+    cursorOutline.style.background = 'rgba(0, 212, 255, 0.1)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursorOutline.style.width = '40px';
+    cursorOutline.style.height = '40px';
+    cursorOutline.style.background = 'transparent';
+  });
+});
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  const scrollTop = document.getElementById('scrollTop');
+  if (window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  
+  if (window.scrollY > 400) scrollTop.classList.add('visible');
+  else scrollTop.classList.remove('visible');
+});
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('active');
+}
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('active');
+  });
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, index * 100);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-up').forEach(el => observer.observe(el));
+
+// Counter animation
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.count);
+      const suffix = el.dataset.suffix || '+';
+      let current = 0;
+      const increment = target / 60;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = Math.floor(current) + suffix;
+      }, 25);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.num').forEach(el => counterObserver.observe(el));
+
+// Particles
+function createParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['#00d4ff', '#a855f7', '#ff6b35', '#ffd700'];
+  for (let i = 0; i < 30; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 15 + 's';
+    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    particle.style.background = color;
+    particle.style.boxShadow = `0 0 10px ${color}`;
+    container.appendChild(particle);
+  }
+}
+createParticles();
+
+// Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  const originalHTML = btn.innerHTML;
+  btn.innerHTML = '<span><i class="fas fa-check"></i> تم الإرسال بنجاح!</span>';
+  btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+  setTimeout(() => {
+    btn.innerHTML = originalHTML;
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// Scroll to top
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Tilt effect on service cards
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / 20;
+    const rotateY = (centerX - x) / 20;
+    card.style.transform = `translateY(-12px) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      const targetPosition = target.offsetTop - offset;
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
